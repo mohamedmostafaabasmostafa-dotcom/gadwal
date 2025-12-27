@@ -381,65 +381,51 @@
       background: rgba(255, 165, 2, 0.1);
     }
 
-    /* تأثير اليوم الحالي */
+    /* تأثير اليوم الحالي - الصف أحمر بالكامل */
     .todayRow {
+      background: linear-gradient(180deg, 
+        rgba(255, 71, 87, 0.25), 
+        rgba(255, 107, 129, 0.20)) !important;
       border-color: rgba(255, 71, 87, 0.5) !important;
       animation: todayPulse 3s infinite;
+      color: #fff !important;
     }
 
     @keyframes todayPulse {
-      0% { box-shadow: 0 15px 35px rgba(255, 71, 87, 0.15); }
-      50% { box-shadow: 0 15px 40px rgba(255, 71, 87, 0.25); }
-      100% { box-shadow: 0 15px 35px rgba(255, 71, 87, 0.15); }
+      0% { 
+        box-shadow: 0 15px 35px rgba(255, 71, 87, 0.25);
+        transform: scale(1);
+      }
+      50% { 
+        box-shadow: 0 15px 40px rgba(255, 71, 87, 0.35);
+        transform: scale(1.01);
+      }
+      100% { 
+        box-shadow: 0 15px 35px rgba(255, 71, 87, 0.25);
+        transform: scale(1);
+      }
     }
 
-    .todayRow::before {
-      content: "";
-      position: absolute;
-      right: 10px;
-      left: 10px;
-      top: 6px;
-      height: 4px;
-      border-radius: 50px;
-      background: linear-gradient(90deg, 
-        transparent, 
-        var(--danger), 
-        var(--danger2), 
-        var(--danger), 
-        transparent);
-      filter: drop-shadow(0 10px 20px rgba(255, 71, 87, 0.3));
-      animation: sweep 2s ease-in-out infinite;
-      opacity: 0.9;
+    .todayRow td {
+      color: #fff !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
     }
 
-    .todayRow::after {
-      content: "اليوم";
-      position: absolute;
-      top: 10px;
-      left: 15px;
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-size: 11px;
+    .todayRow .subject {
+      color: #fff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .todayRow .muted {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .todayRow .pill {
+      background: rgba(255, 255, 255, 0.2) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+      color: #fff !important;
       font-weight: 800;
-      color: #fff;
-      background: rgba(255, 71, 87, 0.2);
-      border: 1px solid rgba(255, 71, 87, 0.5);
-      box-shadow: 0 10px 25px rgba(255, 71, 87, 0.2);
-      letter-spacing: 0.5px;
-      z-index: 2;
-      animation: badgePulse 2s infinite;
-    }
-
-    @keyframes sweep {
-      0% { transform: translateX(0); opacity: 0.7; }
-      50% { transform: translateX(-10px); opacity: 1; }
-      100% { transform: translateX(0); opacity: 0.7; }
-    }
-
-    @keyframes badgePulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); }
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .hidden {
@@ -553,13 +539,6 @@
         min-width: 65px;
         padding: 6px 12px;
         font-size: 12px;
-      }
-      
-      .todayRow::after {
-        top: 8px;
-        left: 12px;
-        padding: 4px 10px;
-        font-size: 10px;
       }
       
       .footerNote {
@@ -685,6 +664,11 @@
       .pill:hover {
         transform: scale(1.05);
       }
+      
+      .todayRow:hover {
+        transform: translateY(-5px) scale(1.01) !important;
+        box-shadow: 0 20px 50px rgba(255, 71, 87, 0.4) !important;
+      }
     }
 
     /* تأثيرات إضافية */
@@ -743,7 +727,6 @@
     <header>
       <div class="title">
         <h1>جدول امتحانات الصف الثاني الثانوي<br>(علمي / أدبي)</h1>
-        <p>اختر الشعبة من الأزرار، وسيتم عرض الجدول بتصميم حديث ومتجاوب. في يوم الامتحان الحالي يظهر شريط أحمر متحرك أعلى صف المادة تلقائيًا.</p>
       </div>
       <div class="chip" id="todayChip" title="تاريخ اليوم">
         <span class="dot" aria-hidden="true"></span>
@@ -756,13 +739,6 @@
         <div class="seg" role="tablist" aria-label="اختيار الشعبة">
           <button class="btn active" id="btnSci" role="tab" aria-selected="true">شعبة علمي</button>
           <button class="btn" id="btnLit" role="tab" aria-selected="false">شعبة أدبي</button>
-        </div>
-
-        <div class="hint">
-          <div class="legend">
-            <span class="tag"><span class="miniLine" aria-hidden="true"></span> يظهر عند تطابق تاريخ اليوم مع تاريخ الامتحان</span>
-            <span class="tag">العام = مواد مشتركة</span>
-          </div>
         </div>
       </div>
 
@@ -780,7 +756,7 @@
               </tr>
             </thead>
             <tbody>
-              <!-- عام -->
+              <!-- عام - اللغة العربية - تم إرجاع التاريخ إلى 10 يناير 2026 -->
               <tr data-date="2026-01-10" class="fade-in">
                 <td>
                   <div class="subject">السبت</div>
@@ -877,7 +853,7 @@
               </tr>
             </thead>
             <tbody>
-              <!-- عام -->
+              <!-- عام - اللغة العربية - تم إرجاع التاريخ إلى 10 يناير 2026 -->
               <tr data-date="2026-01-10" class="fade-in">
                 <td>
                   <div class="subject">السبت</div>
@@ -950,13 +926,12 @@
         </div>
 
         <div class="footerNote">
-          ملاحظة: يتم تمييز صف "اليوم" بناءً على تاريخ جهازك ومقارنته بقيمة <span class="muted">data-date</span> داخل الصفوف بصيغة <span class="muted">YYYY-MM-DD</span>.
+          جميع الحقوق محفوظة © 2025
         </div>
       </div>
     </section>
 
     <div class="copyright">
-      <p>جميع الحقوق محفوظة © 2026</p>
       <a href="https://www.facebook.com/profile.php?id=100090831465254" class="developer" target="_blank" rel="noopener">
         Developed By: Mohamed Mostafa
       </a>
@@ -973,14 +948,12 @@
     function setActive(which) {
       const sci = which === "sci";
       
-      // تحسينات للوصولية
       btnSci.classList.toggle("active", sci);
       btnLit.classList.toggle("active", !sci);
       
       btnSci.setAttribute("aria-selected", sci ? "true" : "false");
       btnLit.setAttribute("aria-selected", !sci ? "true" : "false");
       
-      // تأثير الانتقال
       if (sci) {
         tableLit.classList.add("hidden");
         setTimeout(() => {
@@ -997,19 +970,16 @@
     btnSci.addEventListener("click", () => setActive("sci"));
     btnLit.addEventListener("click", () => setActive("lit"));
 
-    // ====== تمييز "اليوم" بخط أحمر متحرك ======
+    // ====== تمييز "اليوم" باللون الأحمر ======
     function pad2(n) { 
       return String(n).padStart(2, "0"); 
     }
 
-    // تاريخ اليوم بصيغة YYYY-MM-DD حسب الجهاز
     const now = new Date();
     const todayISO = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
 
-    // إظهار التاريخ أعلى الصفحة
     const todayText = document.getElementById("todayText");
     
-    // تنسيق التاريخ بالعربية
     const arabicMonths = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", 
                          "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
     const arabicDays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
@@ -1017,18 +987,20 @@
     const todayFormatted = `${arabicDays[now.getDay()]}، ${now.getDate()} ${arabicMonths[now.getMonth()]} ${now.getFullYear()}`;
     todayText.textContent = `اليوم: ${todayFormatted}`;
 
-    // إزالة أي تمييز سابق ثم إضافة التمييز للصفوف المطابقة
     function highlightToday() {
       document.querySelectorAll("tr.todayRow").forEach(tr => tr.classList.remove("todayRow"));
       document.querySelectorAll(`tr[data-date="${todayISO}"]`).forEach(tr => {
         tr.classList.add("todayRow");
+        
+        tr.style.transform = "scale(1.02)";
+        setTimeout(() => {
+          tr.style.transform = "";
+        }, 300);
       });
     }
 
-    // تطبيق التمييز بعد تحميل الصفحة
     setTimeout(highlightToday, 500);
 
-    // تحديث التاريخ كل دقيقة
     setInterval(() => {
       const d = new Date();
       const iso = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -1037,7 +1009,6 @@
       }
     }, 60000);
 
-    // إضافة تأثيرات الدخول للصفوف عند التحميل
     document.addEventListener('DOMContentLoaded', function() {
       const fadeElements = document.querySelectorAll('.fade-in');
       fadeElements.forEach((el, i) => {
@@ -1045,9 +1016,7 @@
       });
     });
 
-    // تحسين تجربة المستخدم للهواتف
     if ('ontouchstart' in window) {
-      // تحسين قابلية النقر على الهواتف
       document.querySelectorAll('.btn, .developer, .tag').forEach(el => {
         el.addEventListener('touchstart', function() {
           this.style.opacity = '0.8';
@@ -1057,7 +1026,6 @@
         });
       });
       
-      // منع التكبير عند النقر المزدوج
       let lastTouchEnd = 0;
       document.addEventListener('touchend', function(event) {
         const now = (new Date()).getTime();
@@ -1066,22 +1034,6 @@
         }
         lastTouchEnd = now;
       }, false);
-    }
-    
-    // تحسين أداء التمرير على الهواتف
-    if ('scrollBehavior' in document.documentElement.style) {
-      // يدعم scrollBehavior الحديث
-    } else {
-      // polyfill للهواتف القديمة
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
     }
   </script>
 </body>
